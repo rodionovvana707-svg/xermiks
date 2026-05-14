@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Моё приложение</title></head>
+<body>
+    <h1>Привет, {{ name }}!</h1>
+    <p>Текущее время: <span id="time">загрузка...</span></p>
+    <script>
+        fetch('/api/time')
+            .then(r => r.json())
+            .then(data => document.getElementById('time').innerText = data.time);
+    </script>
+</body>
+</html>
